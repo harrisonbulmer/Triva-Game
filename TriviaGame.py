@@ -20,8 +20,6 @@ while True:
         continue
 
 
-
-
 questions = [
         {
             "question": "Which country has the longest coastline",
@@ -72,3 +70,20 @@ questions = [
             "answer": "7"
         },
     ]
+
+
+score = 0
+questionNum = 1
+
+while questions:
+    qa = random.choice(questions)
+        
+    userAnswer = input(f"\nQ{questionNum}: {qa['question']}: ").strip()
+    if userAnswer.lower() == qa['answer'].lower():
+        print("That is correct!")
+        score += 1
+    else:
+        print(f"That is incorrect. The answer was: {qa['answer']}")
+    questions.remove(qa)
+    questionNum += 1
+print(f"You got {score}/{questionNum - 1}")
