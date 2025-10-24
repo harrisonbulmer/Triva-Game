@@ -1,26 +1,30 @@
 import random
 
-print("""\n----------------Welcome-----------------
+
+def welcome():
+    print("""\n----------------Welcome-----------------
 This is a triva game would you like to play?
 
 1. Play
 2. Exit
           """)
-while True:
-        
-    choice = input("Choice: ").strip()
-    if choice == "1":
-        print("Thank you for playing")
-        break
-    elif choice == "2":
-        print("Goodbye!")
-        exit()
-    else:
-        print("Invalid Input")
-        continue
+    while True:
+
+        choice = input("Choice: ").strip()
+        if choice == "1":
+            print("Thank you for playing")
+            game()
+            break
+        elif choice == "2":
+            print("Goodbye!")
+            exit()
+        else:
+            print("Invalid Input")
+            continue
 
 
-questions = [
+def game():
+    questions = [
         {
             "question": "Which country has the longest coastline",
             "answer": "Canada"
@@ -71,19 +75,21 @@ questions = [
         },
     ]
 
+    score = 0
+    questionNum = 1
 
-score = 0
-questionNum = 1
-
-while questions:
-    qa = random.choice(questions)
+    while questions:
+        qa = random.choice(questions)
         
-    userAnswer = input(f"\nQ{questionNum}: {qa['question']}: ").strip()
-    if userAnswer.lower() == qa['answer'].lower():
-        print("That is correct!")
-        score += 1
-    else:
-        print(f"That is incorrect. The answer was: {qa['answer']}")
-    questions.remove(qa)
-    questionNum += 1
-print(f"You got {score}/{questionNum - 1}")
+        userAnswer = input(f"\nQ{questionNum}: {qa['question']}: ").strip()
+        if userAnswer.lower() == qa['answer'].lower():
+            print("That is correct!")
+            score += 1
+        else:
+            print(f"That is incorrect. The answer was: {qa['answer']}")
+
+        questions.remove(qa)
+        questionNum += 1
+    print(f"You got {score}/{questionNum - 1}")
+
+welcome()
